@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+.field {
+  margin-bottom: 10px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: #777;
+}
+
+.field input {
+  display: block;
+  min-width: 250px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+input[type="submit"] {
+  display: block;
+  padding: 6px 30px;
+  font-size: 14px;
+  background-color: #4460AA;
+  color: #fff;
+  border: none
+}
+
+
+    </style>
+</head>
+<body>
+    <form id="form">
+
+        <div class="field">
+          <label for="from_name">User Name</label>
+          <input type="text" name="from_name" id="from_name">
+        </div>
+
+        <button type='button' onclick="add_product()">Add Product</button>
+
+        <div id="main">
+            <div class="field">
+                <label for="order_id">order_id</label>
+                <input type="text" name="order_id" id="order_id">
+              </div>
+
+              <div id="product_main" style="padding:1px;overflow-y: auto;background-color: white; width:30%;height: fit-content;max-height: 300px;">
+                 
+              </div>
+      
+              <div class="field">
+                <label for="sender_email">sender_email</label>
+                <input type="text" name="sender_email" id="sender_email">
+              </div>
+      
+      
+              <div class="field">
+                <label for="reply_to">reply_to</label>
+                <input type="text" name="reply_to" id="reply_to">
+              </div>
+            
+        </div>
+      
+        <input type="submit" onclick="send_mail()"  id="button" value="Send Email" >
+      </form>
+
+
+      
+      <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+      
+      <script type="text/javascript">
+        emailjs.init('wsmK8DAEeJfd-ly4V')
+
+
+
+        function send_mail(){
+            const btn = document.getElementById('button');
+            
+            console.log(order_count);
+
+            document.getElementById('form')
+            .addEventListener('submit', function(event) {
+            event.preventDefault();
+    
+            btn.value = 'Sending...';
+    
+            const serviceID = 'default_service';
+            const templateID = 'template_7pidbm6';
+            
+            let isSent = false;
+            let err = '';
+            
+            counter = 0;
+
+            emailjs.sendForm(serviceID, templateID, this)
+                .then(() => {
+                btn.value = 'Send Email';
+                isSent = true;
+                if (counter == 0){
+                    alert("Your Order has been placed!!")
+                }
+
+                counter++;
+                }, (err) => {
+                btn.value = 'Send Email';
+                alert(JSON.stringify(err));
+                isSent = false;
+                });
+                
+            });
+            
+        
+            
+        } // end of the function
+
+        let order_count = 0;
+            
+function add_product(){
+    order_count++;
+
+    product_main_div = document.getElementById('product_main');
+
+
+    // Create the new elements
+    let productDiv = document.createElement('div');
+    productDiv.className = 'field';
+    productDiv.id = 'product_div';
+
+    let productNameLabel = document.createElement('label');
+    productNameLabel.setAttribute('for', 'name_'+order_count);
+    productNameLabel.textContent = 'Product Name';
+
+    let productNameInput = document.createElement('input');
+    productNameInput.type = 'text';
+    productNameInput.name = 'name_'+order_count;
+    productNameInput.id = 'name_'+order_count;
+
+    let quantityDiv = document.createElement('div');
+    quantityDiv.className = 'field';
+    quantityDiv.id = 'quantity_div';
+
+    let quantityLabel = document.createElement('label');
+    quantityLabel.setAttribute('for', 'qty_'+order_count);
+    quantityLabel.textContent = 'Quantity';
+
+    let quantityInput = document.createElement('input');
+    quantityInput.type = 'text';
+    quantityInput.name = 'qty_'+order_count;
+    quantityInput.id = 'qty_'+order_count;
+
+    let priceDiv = document.createElement('div');
+    priceDiv.className = 'field';
+    priceDiv.id = 'price_div';
+
+    let priceLabel = document.createElement('label');
+    priceLabel.setAttribute('for', 'price_'+order_count);
+    priceLabel.textContent = 'Price';
+
+    let priceInput = document.createElement('input');
+    priceInput.type = 'text';
+    priceInput.name = 'price_'+order_count;
+    priceInput.id = 'price_'+order_count;
+
+
+
+    productDiv.appendChild(productNameLabel);
+    productDiv.appendChild(productNameInput);
+
+
+    quantityDiv.appendChild(quantityLabel);
+    quantityDiv.appendChild(quantityInput);
+
+
+    priceDiv.appendChild(priceLabel);
+    priceDiv.appendChild(priceInput);
+
+
+    product_main_div.append(document.createElement('p').textContent="Product " + order_count)
+    product_main_div.append(productDiv)
+    product_main_div.append(quantityDiv)
+    product_main_div.append(priceDiv)
+    product_main_div.append(document.createElement('hr'))
+
+}
+      
+      
+      
+      
+      </script>
+
+
+
+
+</body>
+</html>
