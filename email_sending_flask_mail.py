@@ -37,7 +37,7 @@ def extract_first_word_at_end(s):
 
 
 
-def send_mail(name,order_id,sender_email, html_template,subtotal, total,shipping,title):
+def send_mail(name,order_id,sender_email, html_template,subtotal, total,shipping,title,start_date, end_date):
     msg = Message(f"A new message from {name}",sender=EMAIL,recipients=[sender_email])
     msg.html = f"""
     <!DOCTYPE html>
@@ -75,7 +75,7 @@ def send_mail(name,order_id,sender_email, html_template,subtotal, total,shipping
         <!-- Product Data Rendering -->
         <div>&nbsp;</div>
         <table id='products_table' style="width:100%; border-collapse: collapse">
-        
+
         <thead>
             <tr>
             <th style="font-weight: bold;border: 1px solid #dddddd;padding: 8px;text-align: left;">Name</th>
@@ -98,13 +98,25 @@ def send_mail(name,order_id,sender_email, html_template,subtotal, total,shipping
             </tr>
 
             <tr>
-                <th colspan="2" style="font-weight: bolder;border: 1px solid #dddddd;padding: 8px;text-align: left;">Shipping</td>
+                <th colspan="2" style="font-weight: bolder;border: 1px solid #dddddd;padding: 8px;text-align: left;">Pickup Location</td>
                 <td colspan="2" style="border: 1px solid #dddddd;padding: 8px;text-align: left;">{shipping}</td>
             </tr>
 
             <tr>
                 <th colspan="2" style="font-weight: bolder;border: 1px solid #dddddd;padding: 8px;text-align: left;">Total</td>
                 <td colspan="2" style="border: 1px solid #dddddd;padding: 8px;text-align: left;">{total}</td>
+            </tr>
+
+
+            <tr>
+                <th colspan="2" style="font-weight: bolder;border: 1px solid #dddddd;padding: 8px;text-align: left;">Start Date</td>
+                <td colspan="2" style="border: 1px solid #dddddd;padding: 8px;text-align: left;">{start_date}</td>
+            </tr>
+
+
+            <tr>
+                <th colspan="2" style="font-weight: bolder;border: 1px solid #dddddd;padding: 8px;text-align: left;">Return Date</td>
+                <td colspan="2" style="border: 1px solid #dddddd;padding: 8px;text-align: left;">{end_date}</td>
             </tr>
 
         </tfoot>
@@ -124,7 +136,7 @@ def send_mail(name,order_id,sender_email, html_template,subtotal, total,shipping
         </table>
 </body>
 </html>
-    
+
     """
     mail.send(msg)
 
@@ -141,6 +153,16 @@ def home():
         products = request.json['products']
         shipping = request.json['shipping']
         brunch = request.json['brunch']
+        start_date = request.json['start_date']
+        end_date = request.json['end_date']
+
+        # Parse the dates 2023-03-2 to 2-03-2023
+        start_date = start_date.split('-')[2] + "/" + start_date.split('-')[1]+ "/" + start_date.split('-')[0]
+
+
+        end_date = end_date.split('-')[2] + "/" + end_date.split('-')[1]+ "/" + end_date.split('-')[0]
+        
+
         # brunch_second = extract_first_word_at_end(shipping)
 
         title = "Amcrentals" + brunch
@@ -150,7 +172,7 @@ def home():
         subtotal = 0
         total = 0
         unit = None
-        
+
         for product in products:
             quantity = int(product['quantity'])
             print("Price", product['price'])
@@ -176,7 +198,7 @@ def home():
         total = subtotal
 
         try:
-            send_mail(name,order_id,sender_email,html_template,subtotal, total, shipping,title)
+            send_mail(name,order_id,sender_email,html_template,subtotal, total, shipping,title, start_date,end_date)
 
             return jsonify(
                 {"name":name,"order_id":order_id,"sender_email":sender_email,"products":products, "subtotal":subtotal, "shipping":shipping,
