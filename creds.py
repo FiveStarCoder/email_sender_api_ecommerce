@@ -1,3 +1,3 @@
-EMAIL = 'modassirhabib9@gmail.com'
+EMAIL = 'abc@gmail.com'
 PASSWORD = 'kxzz kxyp pyse mhyf'
 
