@@ -6,4 +6,4 @@ This API accepts inputs from the frontend, format data, and finally transmit thr
 - Go to Google Account And create passcode for the application.
 - in creds.py, update the credentials
 - use <b>pip install -r requirements.txt </b> to install all the dependancies.
-- finally run the app by using <b>python run.py</b>
+- finally run the app by using <b>python email_sending_flask_mail.py</b>
